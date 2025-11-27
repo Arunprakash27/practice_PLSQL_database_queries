@@ -1,0 +1,39 @@
+-- Declare variables
+DECLARE
+    v_name     VARCHAR2(20);
+    v_age      NUMBER;
+    v_salary   NUMBER := 50000;   -- initialized variable
+BEGIN
+    NULL;
+END;
+
+-- Initialize Outside
+DECLARE 
+    v varchar2(20) := 2 + 25 * 3;
+BEGIN
+    dbms_output.put_line(v);
+END;
+
+----- Initialize variable inside block
+DECLARE
+    v_name     VARCHAR2(20);
+    v_age      NUMBER;
+    v_salary   NUMBER := 50000;   -- initialized variable
+BEGIN
+    v_age:=25;
+    DBMS_OUTPUT.PUT_LINE('Age is ' || v_age);
+END;
+
+
+----- get data_type of variable same as column_type
+DECLARE
+    v_empname employees.first_name%TYPE;  
+    v_salary  employees.salary%TYPE;
+BEGIN
+    SELECT first_name, salary 
+    INTO v_empname, v_salary
+    FROM HR.employees 
+    WHERE HR.employees.employee_id = 101;
+
+    DBMS_OUTPUT.PUT_LINE(v_empname || ' earns ' || v_salary);
+END;

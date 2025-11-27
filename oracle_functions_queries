@@ -1,0 +1,13 @@
+-- creating functions
+CREATE OR REPLACE FUNCTION get_annual_salary(p_emp_id employees.emp_id%TYPE)
+RETURN employees.emp_id%TYPE;
+AS
+    v_salary employees.salary%TYPE;
+BEGIN
+    SELECT salary INTO v_salary FROM employees WHERE emp_id=p_emp_id;
+    RETURN v_salary*12;
+END;
+
+
+-- calling functions
+SELECT emp_id,salary,get_annual_salary(1) FROM employees WHERE emp_id=1;

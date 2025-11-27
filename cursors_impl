@@ -1,0 +1,36 @@
+SET SERVEROUTPUT ON;
+
+-- Explicit Cursor initialization
+DECLARE 
+CURSOR test_cursor IS
+    SELECT emp_id, first_name, salary
+    FROM employees;
+v_emp_id employees.emp_id%type;
+v_name employees.first_name%type;
+v_salary employees.salary%type;
+BEGIN
+    OPEN test_cursor;
+    LOOP
+        FETCH test_cursor INTO v_emp_id,v_name,v_salary;
+        EXIT WHEN test_cursor%NOTFOUND;
+         DBMS_OUTPUT.PUT_LINE('EmpId ' || v_emp_id || ' EmpName ' || v_name || ' Salary ' || v_salary);
+    END LOOP;
+END;
+    
+
+-- simple Implicit Cursors
+BEGIN
+FOR rec in (SELECT emp_id, first_name, salary FROM employees) LOOP
+DBMS_OUTPUT.PUT_LINE(rec.emp_id || ' ' || rec.first_name || ' ' || rec.salary);
+END LOOP;
+END;
+
+-- cursors with parameters
+DECLARE
+    CURSOR param_cursor(p_salary employees.salary%TYPE) IS
+        SELECT emp_id,first_name,salary FROM employees WHERE salary>p_salary;
+BEGIN
+    FOR rec IN param_cursor(40000) LOOP
+        DBMS_OUTPUT.PUT_LINE(rec.emp_id || ' ' || rec.first_name || ' ' || rec.salary);
+    END LOOP;
+END;

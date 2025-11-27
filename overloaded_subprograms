@@ -1,0 +1,52 @@
+
+--  IMPORTANT NOTES : overloaded Subprograms can be declared and used only within packages.
+
+CREATE OR REPLACE PACKAGE emp_pkg IS
+    -- Overloaded procedure: display salary by emp_id
+    PROCEDURE display_salary(p_emp_id NUMBER);
+
+    -- Overloaded procedure: display salary by emp_id AND emp_name
+    PROCEDURE display_salary(p_emp_id NUMBER, p_emp_name VARCHAR2);
+END emp_pkg;
+/
+
+CREATE OR REPLACE PACKAGE BODY emp_pkg IS
+
+    -- Display salary by emp_id
+    PROCEDURE display_salary(p_emp_id NUMBER) IS
+        v_salary NUMBER;
+    BEGIN
+        SELECT salary INTO v_salary
+        FROM employees
+        WHERE emp_id = p_emp_id;
+
+        DBMS_OUTPUT.PUT_LINE('Employee ID ' || p_emp_id || 
+                             ' has salary: ' || v_salary);
+
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('No employee found with ID ' || p_emp_id);
+    END display_salary;
+
+    -- Display salary by emp_id and emp_name
+    PROCEDURE display_salary(p_emp_id NUMBER, p_emp_name VARCHAR2) IS
+        v_salary NUMBER;
+    BEGIN
+        SELECT salary INTO v_salary
+        FROM employees
+        WHERE emp_id = p_emp_id AND first_name = p_emp_name;
+
+        DBMS_OUTPUT.PUT_LINE('Employee ' || p_emp_name || 
+                             ' (ID ' || p_emp_id || ') has salary: ' || v_salary);
+
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('No matching employee found: ID ' || 
+                                 p_emp_id || ', Name ' || p_emp_name);
+    END display_salary;
+
+END emp_pkg;
+
+EXEC emp_pkg.display_salary(10); 
+
+EXEC emp_pkg.display_salary(1, 'Daniel'); 

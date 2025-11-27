@@ -1,0 +1,70 @@
+SET SERVEROUTPUT ON;
+
+-- creating procedures in pl/sql
+
+CREATE OR REPLACE PROCEDURE increase_salary AS
+    v_salary employees.salary%TYPE;
+BEGIN
+    SELECT salary INTO v_salary FROM employees WHERE emp_id=1;
+
+    v_salary:= v_salary+1000;
+    DBMS_OUTPUT.PUT_LINE('Increased Salary ' || v_salary);
+END;
+
+-- call procedures using oracle SQL query
+EXEC increase_salary();
+CALL increase_salary();
+
+-- call procedures in PL/SQL Anonymous Block
+BEGIN
+increase_salary();
+END;
+
+
+-- creating procedures using IN OUT Parameters
+CREATE OR REPLACE PROCEDURE update_salary (
+    p_emp_id      IN NUMBER,          -- Input: Which employee
+    p_increment   IN OUT NUMBER,      -- Input + Modified output
+    p_new_salary  OUT NUMBER          -- Output only
+) AS
+    v_current_salary NUMBER;
+BEGIN
+    -- Get existing salary
+    SELECT salary INTO v_current_salary
+    FROM employees
+    WHERE emp_id = p_emp_id;
+
+    -- Apply increment (p_increment modifies itself)
+    p_increment := v_current_salary * (p_increment / 100);
+
+    -- Calculate new salary
+    p_new_salary := v_current_salary + p_increment;
+
+    -- Update table
+    UPDATE employees
+    SET salary = p_new_salary
+    WHERE emp_id = p_emp_id;
+
+    DBMS_OUTPUT.PUT_LINE('Salary Updated Successfully!');
+END;
+
+
+
+-- calling IN OUT parameter Procedures
+DECLARE
+    v_increment   NUMBER := 10;  -- 10% increment
+    v_new_salary  NUMBER;
+BEGIN
+    update_salary(1, v_increment, v_new_salary);
+
+    DBMS_OUTPUT.PUT_LINE('Increment Amount Applied: ' || v_increment);
+    DBMS_OUTPUT.PUT_LINE('Updated Salary: ' || v_new_salary);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No data found');
+END;
+
+
+-- drop procedures
+DROP PROCEDURE increase_salary;

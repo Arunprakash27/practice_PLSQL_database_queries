@@ -1,0 +1,12 @@
+SET SERVEROUTPUT ON;
+DECLARE
+  v_job_code        VARCHAR2(10) := 'SA_MAN';
+  v_salary_increase NUMBER;
+BEGIN
+    v_salary_increase:= CASE v_job_code 
+                            WHEN 'SA_MAN' THEN 1.2
+                            WHEN 'NA_MAN' THEN 0.5
+                        ELSE 0
+                        END;
+    DBMS_OUTPUT.PUT_LINE(v_salary_increase);
+END;

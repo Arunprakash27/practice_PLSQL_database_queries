@@ -1,0 +1,29 @@
+-- EXPLAINING PRECENDENCE OF FILTERS
+SELECT supplier_name, total_spent, city, state
+FROM suppliers
+WHERE supplier_name LIKE '%wo%'
+  AND (supplier_name LIKE '%I%' OR supplier_name LIKE '%i%');
+
+
+SELECT to_char(sysdate, 'ddth "of" mm "of" yyyy') from HR.JOBS FETCH FIRST 2 ROW ONLY;
+SELECT TO_CHAR(42000,'$99,999.99') from HR.JOBS FETCH FIRST 2 ROW ONLY; -- works good
+SELECT TO_CHAR(42000,'$10,000.00') from HR.JOBS FETCH FIRST 2 ROW ONLY; -- fails why?
+
+
+SELECT null from HR.JOBS FETCH FIRST 2 ROW ONLY;
+
+SELECT NULLIF(5,5) from HR.JOBS FETCH FIRST 2 ROW ONLY;
+SELECT NVL(NULLIF(5,5),'length is 5')rep from HR.JOBS FETCH FIRST 2 ROW ONLY;
+
+SELECT *
+FROM emp NATURAL JOIN dept;
+
+SELECT *
+FROM emp CROSS JOIN dept;  -- return cartesian product(n*m)
+
+
+-- FORM cartesian products and merges them.
+SELECT e.emp_name,e.salary,g.grade
+FROM emp e
+JOIN gradesal g
+ON e.sal BETWEEN g.lowsal AND g.highsal;

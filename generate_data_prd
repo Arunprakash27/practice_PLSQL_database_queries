@@ -1,0 +1,28 @@
+DECLARE
+    v_first_names  SYS.ODCIVARCHAR2LIST := 
+        SYS.ODCIVARCHAR2LIST('John','Alice','Robert','Sophia','Mike','Emma','Daniel','Olivia','Chris','Mia');
+
+    v_last_names   SYS.ODCIVARCHAR2LIST := 
+        SYS.ODCIVARCHAR2LIST('Smith','Johnson','Brown','Taylor','Anderson','Clark','Walker','Hall','Adams','Lewis');
+
+    v_email VARCHAR2(100);
+BEGIN
+    FOR i IN 1..100 LOOP
+        v_email := LOWER(v_first_names(TRUNC(DBMS_RANDOM.VALUE(1,11)))) 
+                   || '.' ||
+                   LOWER(v_last_names(TRUNC(DBMS_RANDOM.VALUE(1,11))))
+                   || i || '@mail.com';
+
+        INSERT INTO employees (emp_id, first_name, last_name, email, hire_date, salary)
+        VALUES (
+            i,
+            v_first_names(TRUNC(DBMS_RANDOM.VALUE(1,11))),
+            v_last_names(TRUNC(DBMS_RANDOM.VALUE(1,11))),
+            v_email,
+            SYSDATE - TRUNC(DBMS_RANDOM.VALUE(0,1000)),
+            TRUNC(DBMS_RANDOM.VALUE(30000,100000))  -- Salary between 30K-100K
+        );
+    END LOOP;
+
+    COMMIT;
+END;

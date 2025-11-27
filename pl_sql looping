@@ -1,0 +1,44 @@
+-- loop
+DECLARE
+ v_counter NUMBER:=0;
+BEGIN
+    LOOP
+        v_counter :=v_counter+1;
+        DBMS_OUTPUT.PUT_LINE('V counter is ' || v_counter);
+        IF v_counter = 10 THEN
+            DBMS_OUTPUT.PUT_LINE('V counter is ' || v_counter);
+            EXIT;
+        END IF;
+    END LOOP;
+END;
+
+-- While Loop
+DECLARE
+  v_counter NUMBER(2) := 1;
+BEGIN
+    WHILE v_counter <= 10 LOOP
+        DBMS_OUTPUT.PUT_LINE('counter is ' || v_counter);
+        v_counter:= v_counter+2;
+    END LOOP;
+END;
+
+-- FOR LOOP
+BEGIN
+    FOR i IN 1..3 LOOP
+     DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+
+-- nested looping
+DECLARE
+ v_inner NUMBER := 1;
+BEGIN
+ FOR v_outer IN 1..5 LOOP
+  DBMS_OUTPUT.PUT_LINE('v outer is ' || v_outer);
+  LOOP
+    v_inner:= v_inner+1;
+    DBMS_OUTPUT.PUT_LINE('v INNER is ' || v_inner);
+  EXIT WHEN v_inner > v_outer;
+  END LOOP;
+END LOOP;
+END;

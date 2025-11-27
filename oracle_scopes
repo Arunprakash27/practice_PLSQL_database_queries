@@ -1,0 +1,16 @@
+----- variable scopes
+DECLARE
+outer_var varchar2(10):= 'VAR1';
+BEGIN
+    DECLARE 
+    inside_var outer_var%TYPE:='VAR2';
+    BEGIN
+        DECLARE
+        inner_var inside_var%TYPE:='VAR3';
+        BEGIN
+            DBMS_OUTPUT.PUT_LINE('inner variable : ' || inner_var);
+            DBMS_OUTPUT.PUT_LINE('inside variable : ' || inside_var);
+            DBMS_OUTPUT.PUT_LINE('outer variable : ' || outer_var);
+        END;
+    END;
+END;

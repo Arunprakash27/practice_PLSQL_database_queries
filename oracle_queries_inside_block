@@ -1,0 +1,12 @@
+----- Query inside block
+DECLARE
+    v_empname employees.employee_name%TYPE;  
+    v_salary  employees.salary%TYPE;
+BEGIN
+    SELECT employee_name, salary 
+    INTO v_empname, v_salary
+    FROM employees 
+    WHERE employee_id = 101;
+
+    DBMS_OUTPUT.PUT_LINE(v_empname || ' earns ' || v_salary);
+END;

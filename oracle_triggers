@@ -1,0 +1,49 @@
+CREATE OR REPLACE TRIGGER first_trigger
+AFTER INSERT ON employees
+FOR EACH ROW
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(
+        'emp_id '      || :NEW.emp_id ||
+        ' first name is ' || :NEW.first_name ||
+        ' last name is '  || :NEW.last_name ||
+        ' salary is '     || :NEW.salary
+    );
+END;
+
+-- insert and check for logs
+INSERT INTO EMPLOYEES VALUES(101,'Arun','Prakash','abc@gmail.com',TO_DATE('27-11-2025'),42600);
+
+
+-- create trigger that logs new inserts,updates, deletes.
+CREATE OR REPLACE TRIGGER trg_employee_audit_all
+AFTER INSERT OR UPDATE OR DELETE ON employees
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    INSERT INTO employee_audit (emp_id, first_name, email, operation_type)
+    VALUES (:NEW.emp_id, :NEW.first_name, :NEW.email, 'INSERT');
+  ELSIF UPDATING THEN
+    INSERT INTO employee_audit (emp_id, first_name, email, operation_type)
+    VALUES (:NEW.emp_id, :NEW.first_name, :NEW.email, 'UPDATE');
+  ELSIF DELETING THEN
+    INSERT INTO employee_audit (emp_id, first_name, email, operation_type)
+    VALUES (:OLD.emp_id, :OLD.first_name, :OLD.email, 'DELETE');
+  END IF;
+END;
+
+-- test for log of triggers that updates employee_audit
+DELETE FROM employees WHERE emp_id=103;
+
+UPDATE employees SET salary=33009 WHERE emp_id=30;
+INSERT INTO employees
+VALUES (
+    103,
+    'manju',
+    'u',
+    'manju.com',
+    TO_DATE('27-Nov-2024'),
+    87900
+);
+
+-- drop trigger
+DROP TRIGGER trg_employee_audit_all;
